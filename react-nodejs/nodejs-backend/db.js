@@ -1,11 +1,11 @@
 import pg from "pg";
 
 const pool = new pg.Pool({
-  connectionString: process.env.DATABASE_URL,
+	connectionString: process.env.DATABASE_URL,
 });
 
 export async function init() {
-  await pool.query(`
+	await pool.query(`
     CREATE TABLE IF NOT EXISTS notes (
       id SERIAL PRIMARY KEY,
       title TEXT NOT NULL,
@@ -16,28 +16,25 @@ export async function init() {
 }
 
 export async function listNotes() {
-  const { rows } = await pool.query(
-    "SELECT id, title, body, created_at FROM notes ORDER BY created_at DESC",
-  );
-  return rows;
+	const { rows } = await pool.query(
+		"SELECT id, title, body, created_at FROM notes ORDER BY created_at DESC",
+	);
+	return rows;
 }
 
 export async function createNote(title, body) {
-  const { rows } = await pool.query(
-    "INSERT INTO notes (title, body) VALUES ($1, $2) RETURNING id, title, body, created_at",
-    [title, body],
-  );
-  return rows[0];
+	const { rows } = await pool.query(
+		"INSERT INTO notes (title, body) VALUES ($1, $2) RETURNING id, title, body, created_at",
+		[title, body],
+	);
+	return rows[0];
 }
 
 export async function deleteNote(id) {
-  const { rows } = await pool.query(
-    "DELETE FROM notes WHERE id = $1 RETURNING id",
-    [id],
-  );
-  return rows[0] ?? null;
+	const { rows } = await pool.query("DELETE FROM notes WHERE id = $1 RETURNING id", [id]);
+	return rows[0] ?? null;
 }
 
 export async function ping() {
-  await pool.query("SELECT 1");
+	await pool.query("SELECT 1");
 }

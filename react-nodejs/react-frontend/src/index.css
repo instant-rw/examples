@@ -1,141 +1,141 @@
 :root {
-  color-scheme: light;
-  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
-  line-height: 1.5;
-  color: #1c1917;
-  background: #f5f1ea;
+	color-scheme: light;
+	font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+	line-height: 1.5;
+	color: #1c1917;
+	background: #f5f1ea;
 }
 
 * {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 body {
-  margin: 0;
+	margin: 0;
 }
 
 #root {
-  min-height: 100vh;
+	min-height: 100vh;
 }
 
 .page {
-  width: min(720px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 48px 0 96px;
+	width: min(720px, calc(100% - 32px));
+	margin: 0 auto;
+	padding: 48px 0 96px;
 }
 
 .eyebrow {
-  margin: 0 0 8px;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #78716c;
+	margin: 0 0 8px;
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #78716c;
 }
 
 h1,
 h2 {
-  margin: 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", serif;
+	margin: 0;
+	font-family: "Iowan Old Style", "Palatino Linotype", serif;
 }
 
 h1 {
-  font-size: 40px;
-  line-height: 1.15;
+	font-size: 40px;
+	line-height: 1.15;
 }
 
 .lede {
-  margin: 12px 0 0;
-  color: #57534e;
+	margin: 12px 0 0;
+	color: #57534e;
 }
 
 .composer,
 .notes li {
-  background: #fffdf8;
-  border: 1px solid #e7e0d4;
-  padding: 16px;
+	background: #fffdf8;
+	border: 1px solid #e7e0d4;
+	padding: 16px;
 }
 
 .composer {
-  display: grid;
-  gap: 12px;
-  margin: 32px 0 20px;
+	display: grid;
+	gap: 12px;
+	margin: 32px 0 20px;
 }
 
 input,
 textarea,
 button {
-  font: inherit;
+	font: inherit;
 }
 
 input,
 textarea {
-  width: 100%;
-  border: 1px solid #d6d3d1;
-  background: #fff;
-  color: inherit;
-  padding: 10px 12px;
+	width: 100%;
+	border: 1px solid #d6d3d1;
+	background: #fff;
+	color: inherit;
+	padding: 10px 12px;
 }
 
 button {
-  justify-self: start;
-  border: 1px solid #1c1917;
-  background: #1c1917;
-  color: #fff;
-  padding: 10px 14px;
-  cursor: pointer;
+	justify-self: start;
+	border: 1px solid #1c1917;
+	background: #1c1917;
+	color: #fff;
+	padding: 10px 14px;
+	cursor: pointer;
 }
 
 button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+	opacity: 0.5;
+	cursor: not-allowed;
 }
 
 button.ghost {
-  background: transparent;
-  color: #9f1239;
-  border-color: transparent;
-  padding: 0;
+	background: transparent;
+	color: #9f1239;
+	border-color: transparent;
+	padding: 0;
 }
 
 .muted,
 .error {
-  margin: 0 0 16px;
+	margin: 0 0 16px;
 }
 
 .muted {
-  color: #78716c;
+	color: #78716c;
 }
 
 .error {
-  color: #9f1239;
+	color: #9f1239;
 }
 
 .notes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 12px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 12px;
 }
 
 .notes li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  align-items: start;
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	align-items: start;
 }
 
 .notes h2 {
-  font-size: 22px;
+	font-size: 22px;
 }
 
 .notes p {
-  margin: 8px 0 0;
+	margin: 8px 0 0;
 }
 
 .notes time {
-  display: block;
-  margin-top: 10px;
-  color: #78716c;
-  font-size: 13px;
+	display: block;
+	margin-top: 10px;
+	color: #78716c;
+	font-size: 13px;
 }

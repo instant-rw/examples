@@ -3,125 +3,121 @@ import { api } from "./api.js";
 import { InstantWatermark } from "./InstantWatermark.jsx";
 
 export default function App() {
-  const [notes, setNotes] = useState([]);
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
-  const [status, setStatus] = useState("loading");
-  const [error, setError] = useState("");
-  const [saving, setSaving] = useState(false);
+	const [notes, setNotes] = useState([]);
+	const [title, setTitle] = useState("");
+	const [body, setBody] = useState("");
+	const [status, setStatus] = useState("loading");
+	const [error, setError] = useState("");
+	const [saving, setSaving] = useState(false);
 
-  async function loadNotes() {
-    try {
-      const response = await api("/api/notes");
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || "Could not load notes");
-      }
-      setNotes(data);
-      setStatus("ready");
-      setError("");
-    } catch (err) {
-      setStatus("error");
-      setError(err.message);
-    }
-  }
+	async function loadNotes() {
+		try {
+			const response = await api("/api/notes");
+			const data = await response.json();
+			if (!response.ok) {
+				throw new Error(data.error || "Could not load notes");
+			}
+			setNotes(data);
+			setStatus("ready");
+			setError("");
+		} catch (err) {
+			setStatus("error");
+			setError(err.message);
+		}
+	}
 
-  useEffect(() => {
-    loadNotes();
-  }, []);
+	useEffect(() => {
+		loadNotes();
+	}, []);
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    if (!title.trim()) return;
-    setSaving(true);
-    setError("");
-    try {
-      const response = await api("/api/notes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, body }),
-      });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || "Could not save note");
-      }
-      setNotes((current) => [data, ...current]);
-      setTitle("");
-      setBody("");
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSaving(false);
-    }
-  }
+	async function handleSubmit(event) {
+		event.preventDefault();
+		if (!title.trim()) return;
+		setSaving(true);
+		setError("");
+		try {
+			const response = await api("/api/notes", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ title, body }),
+			});
+			const data = await response.json();
+			if (!response.ok) {
+				throw new Error(data.error || "Could not save note");
+			}
+			setNotes((current) => [data, ...current]);
+			setTitle("");
+			setBody("");
+		} catch (err) {
+			setError(err.message);
+		} finally {
+			setSaving(false);
+		}
+	}
 
-  async function handleDelete(id) {
-    setError("");
-    try {
-      const response = await api(`/api/notes/${id}`, { method: "DELETE" });
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || "Could not delete note");
-      }
-      setNotes((current) => current.filter((note) => note.id !== id));
-    } catch (err) {
-      setError(err.message);
-    }
-  }
+	async function handleDelete(id) {
+		setError("");
+		try {
+			const response = await api(`/api/notes/${id}`, { method: "DELETE" });
+			const data = await response.json();
+			if (!response.ok) {
+				throw new Error(data.error || "Could not delete note");
+			}
+			setNotes((current) => current.filter((note) => note.id !== id));
+		} catch (err) {
+			setError(err.message);
+		}
+	}
 
-  return (
-    <main className="page">
-      <header>
-        <p className="eyebrow">Local notes</p>
-        <h1>Write something down</h1>
-        <p className="lede">
-          A tiny Express + Postgres API with a Vite React frontend.
-        </p>
-      </header>
+	return (
+		<main className="page">
+			<header>
+				<p className="eyebrow">Local notes</p>
+				<h1>Write something down</h1>
+				<p className="lede">A tiny Express + Postgres API with a Vite React frontend.</p>
+			</header>
 
-      <form className="composer" onSubmit={handleSubmit}>
-        <input
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          placeholder="Title"
-          maxLength={120}
-        />
-        <textarea
-          value={body}
-          onChange={(event) => setBody(event.target.value)}
-          placeholder="What's on your mind?"
-          rows={4}
-        />
-        <button type="submit" disabled={saving || !title.trim()}>
-          {saving ? "Saving..." : "Add note"}
-        </button>
-      </form>
+			<form className="composer" onSubmit={handleSubmit}>
+				<input
+					value={title}
+					onChange={(event) => setTitle(event.target.value)}
+					placeholder="Title"
+					maxLength={120}
+				/>
+				<textarea
+					value={body}
+					onChange={(event) => setBody(event.target.value)}
+					placeholder="What's on your mind?"
+					rows={4}
+				/>
+				<button type="submit" disabled={saving || !title.trim()}>
+					{saving ? "Saving..." : "Add note"}
+				</button>
+			</form>
 
-      {error ? <p className="error">{error}</p> : null}
+			{error ? <p className="error">{error}</p> : null}
 
-      {status === "loading" ? <p className="muted">Loading notes...</p> : null}
+			{status === "loading" ? <p className="muted">Loading notes...</p> : null}
 
-      {status === "ready" && notes.length === 0 ? (
-        <p className="muted">No notes yet. Add the first one.</p>
-      ) : null}
+			{status === "ready" && notes.length === 0 ? (
+				<p className="muted">No notes yet. Add the first one.</p>
+			) : null}
 
-      <ul className="notes">
-        {notes.map((note) => (
-          <li key={note.id}>
-            <div>
-              <h2>{note.title}</h2>
-              {note.body ? <p>{note.body}</p> : null}
-              <time dateTime={note.created_at}>
-                {new Date(note.created_at).toLocaleString()}
-              </time>
-            </div>
-            <button type="button" className="ghost" onClick={() => handleDelete(note.id)}>
-              Delete
-            </button>
-          </li>
-        ))}
-      </ul>
-      <InstantWatermark />
-    </main>
-  );
+			<ul className="notes">
+				{notes.map((note) => (
+					<li key={note.id}>
+						<div>
+							<h2>{note.title}</h2>
+							{note.body ? <p>{note.body}</p> : null}
+							<time dateTime={note.created_at}>{new Date(note.created_at).toLocaleString()}</time>
+						</div>
+						<button type="button" className="ghost" onClick={() => handleDelete(note.id)}>
+							Delete
+						</button>
+					</li>
+				))}
+			</ul>
+			<InstantWatermark />
+		</main>
+	);
 }
