@@ -1,0 +1,26 @@
+.instant-watermark {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  background: rgba(255, 253, 248, 0.92);
+  color: #44403c;
+  font: 12px/1.2 "IBM Plex Sans", "Segoe UI", sans-serif;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.instant-watermark svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.instant-watermark:hover {
+  color: #1c1917;
+}

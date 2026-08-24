@@ -16,4 +16,5 @@ Open the example folder and follow its README. Each one has its own install step
 
 1. Create a new folder at the repo root.
 2. Keep it self-contained: its own `package.json`, `.env.example`, and README.
-3. Add a row to the table above.
+3. Copy the Instant watermark from [`_shared/instant-watermark`](./_shared/instant-watermark) onto the public UI.
+4. Add a row to the table above.

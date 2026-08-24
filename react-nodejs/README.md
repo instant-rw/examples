@@ -8,7 +8,7 @@ react-nodejs/
   nodejs-backend/
 ```
 
-Create, list, and delete notes.
+Create, list, and delete notes. The UI includes a small “Deployed on Instant” watermark that links to [instant.rw](https://instant.rw).
 
 ## Backend
 

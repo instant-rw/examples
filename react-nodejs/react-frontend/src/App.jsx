@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api.js";
+import { InstantWatermark } from "./InstantWatermark.jsx";
 
 export default function App() {
   const [notes, setNotes] = useState([]);
@@ -120,6 +121,7 @@ export default function App() {
           </li>
         ))}
       </ul>
+      <InstantWatermark />
     </main>
   );
 }
