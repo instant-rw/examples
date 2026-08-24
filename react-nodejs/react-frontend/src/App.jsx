@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { api } from "./api.js";
 
 export default function App() {
   const [notes, setNotes] = useState([]);
@@ -10,7 +11,7 @@ export default function App() {
 
   async function loadNotes() {
     try {
-      const response = await fetch("/api/notes");
+      const response = await api("/api/notes");
       const data = await response.json();
       if (!response.ok) {
         throw new Error(data.error || "Could not load notes");
@@ -34,7 +35,7 @@ export default function App() {
     setSaving(true);
     setError("");
     try {
-      const response = await fetch("/api/notes", {
+      const response = await api("/api/notes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title, body }),
@@ -56,7 +57,7 @@ export default function App() {
   async function handleDelete(id) {
     setError("");
     try {
-      const response = await fetch(`/api/notes/${id}`, { method: "DELETE" });
+      const response = await api(`/api/notes/${id}`, { method: "DELETE" });
       const data = await response.json();
       if (!response.ok) {
         throw new Error(data.error || "Could not delete note");

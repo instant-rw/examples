@@ -1,15 +1,16 @@
 import "dotenv/config";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import cors from "cors";
 import express from "express";
 import { createNote, deleteNote, init, listNotes, ping } from "./db.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT) || 3000;
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+  }),
+);
 app.use(express.json());
 
 app.get("/api/health", async (_req, res) => {
@@ -61,16 +62,6 @@ app.delete("/api/notes/:id", async (req, res) => {
   }
 });
 
-const clientDir = path.join(__dirname, "..", "dist");
-app.use(express.static(clientDir));
-app.get("*", (_req, res) => {
-  res.sendFile(path.join(clientDir, "index.html"), (error) => {
-    if (error) {
-      res.status(404).send("Frontend is not built yet. Run npm run build.");
-    }
-  });
-});
-
 try {
   await init();
   console.log("Database ready");
@@ -79,5 +70,5 @@ try {
 }
 
 app.listen(port, () => {
-  console.log(`Server listening on http://localhost:${port}`);
+  console.log(`API listening on http://localhost:${port}`);
 });
