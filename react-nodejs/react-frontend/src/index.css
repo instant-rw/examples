@@ -139,3 +139,19 @@ button.ghost {
 	color: #78716c;
 	font-size: 13px;
 }
+
+.pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	margin-top: 20px;
+}
+
+.pagination button {
+	justify-self: auto;
+}
+
+.pagination .muted {
+	margin: 0;
+}

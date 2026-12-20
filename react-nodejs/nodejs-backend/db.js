@@ -13,13 +13,22 @@ export async function init() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
+	await pool.query(
+		"CREATE INDEX IF NOT EXISTS notes_created_at_id_idx ON notes (created_at DESC, id DESC)",
+	);
 }
 
-export async function listNotes() {
+export async function listNotes(limit, offset) {
 	const { rows } = await pool.query(
-		"SELECT id, title, body, created_at FROM notes ORDER BY created_at DESC",
+		"SELECT id, title, body, created_at FROM notes ORDER BY created_at DESC, id DESC LIMIT $1 OFFSET $2",
+		[limit, offset],
 	);
 	return rows;
+}
+
+export async function countNotes() {
+	const { rows } = await pool.query("SELECT COUNT(*) AS total FROM notes");
+	return Number(rows[0].total);
 }
 
 export async function createNote(title, body) {

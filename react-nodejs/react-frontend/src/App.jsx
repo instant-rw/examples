@@ -9,15 +9,20 @@ export default function App() {
 	const [status, setStatus] = useState("loading");
 	const [error, setError] = useState("");
 	const [saving, setSaving] = useState(false);
+	const [page, setPage] = useState(1);
+	const [totalPages, setTotalPages] = useState(1);
 
-	async function loadNotes() {
+	async function loadNotes(requestedPage = 1) {
+		setStatus("loading");
 		try {
-			const response = await api("/api/notes");
+			const response = await api(`/api/notes?page=${requestedPage}`);
 			const data = await response.json();
 			if (!response.ok) {
 				throw new Error(data.error || "Could not load notes");
 			}
-			setNotes(data);
+			setNotes(data.notes);
+			setPage(data.page);
+			setTotalPages(data.totalPages);
 			setStatus("ready");
 			setError("");
 		} catch (err) {
@@ -45,9 +50,9 @@ export default function App() {
 			if (!response.ok) {
 				throw new Error(data.error || "Could not save note");
 			}
-			setNotes((current) => [data, ...current]);
 			setTitle("");
 			setBody("");
+			await loadNotes(1);
 		} catch (err) {
 			setError(err.message);
 		} finally {
@@ -63,7 +68,7 @@ export default function App() {
 			if (!response.ok) {
 				throw new Error(data.error || "Could not delete note");
 			}
-			setNotes((current) => current.filter((note) => note.id !== id));
+			await loadNotes(page);
 		} catch (err) {
 			setError(err.message);
 		}
@@ -111,12 +116,34 @@ export default function App() {
 							{note.body ? <p>{note.body}</p> : null}
 							<time dateTime={note.created_at}>{new Date(note.created_at).toLocaleString()}</time>
 						</div>
-						<button type="button" className="ghost" onClick={() => handleDelete(note.id)}>
+						<button
+							type="button"
+							className="ghost"
+							disabled={status === "loading"}
+							onClick={() => handleDelete(note.id)}
+						>
 							Delete
 						</button>
 					</li>
 				))}
 			</ul>
+			{totalPages > 1 ? (
+				<nav className="pagination" aria-label="Notes pagination">
+					<button type="button" disabled={status === "loading" || page <= 1} onClick={() => loadNotes(page - 1)}>
+						Previous
+					</button>
+					<span className="muted" aria-live="polite">
+						Page {page} of {totalPages}
+					</span>
+					<button
+						type="button"
+						disabled={status === "loading" || page >= totalPages}
+						onClick={() => loadNotes(page + 1)}
+					>
+						Next
+					</button>
+				</nav>
+			) : null}
 			<InstantWatermark />
 		</main>
 	);
