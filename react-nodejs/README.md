@@ -46,6 +46,8 @@ In local dev, Vite proxies `/api` to the backend. For a production frontend buil
 | Method | Path | Description |
 | --- | --- | --- |
 | `GET` | `/api/health` | Database connection check |
-| `GET` | `/api/notes` | List notes |
+| `GET` | `/api/notes?page=1&limit=10` | List a page of notes (limit is capped at 100) |
 | `POST` | `/api/notes` | Create a note (`title`, `body`) |
 | `DELETE` | `/api/notes/:id` | Delete a note |
+
+The notes endpoint returns `{ notes, page, limit, total, totalPages }`. Page and limit must be positive integers; requesting a page beyond the last page returns the last page.
